@@ -54,7 +54,7 @@ header .btn{min-height:42px;padding:0 18px}
   <nav aria-label="Hauptnavigation">
    <a href="#leistungen">Leistungen</a><a href="#maschinen">Maschinenpark</a><a href="#ablauf">Ablauf</a><a href="#doku">Dokumentation</a><a href="#galerie">Galerie</a><a href="#kontakt">Kontakt</a>
   </nav>
-  <a class="btn r" href="mailto:info@asfinfra.nl?subject=Projektanfrage%20Deutschland">Projekt anfragen</a>
+  <a class="btn r" href="#anfrage">Projekt anfragen</a>
  </div>
 </header>
 
@@ -78,7 +78,7 @@ header .btn{min-height:42px;padding:0 18px}
   <p>Horizontalspülbohrungen, Bogenbohrungen und Tiefbau für Glasfaser-, Strom- und Hausanschlussprojekte – mit eigenem Personal, eigenem Maschinenpark, organisiertem Transport und lückenloser Dokumentation.</p>
   <div class="cta">
    <a class="btn r" href="tel:+31527688048">Anrufen: +31 527 688 048</a>
-   <a class="btn o" href="#maschinen">Maschinenpark ansehen</a>
+   <a class="btn o" href="#anfrage">Projekt anfragen</a>
   </div>
  </div>
 </section>
@@ -252,8 +252,22 @@ blockquote cite{display:block;margin-top:10px;font-size:15px;font-style:normal;c
 .cbox{background:#fff;color:#151515;border-radius:6px;padding:28px}
 .cbox dl{margin:0;display:grid;gap:16px}
 .cbox dt{font-size:14px;color:#666;font-weight:600}
-.cbox dd{margin:0;font-size:19px;font-weight:600}
-.cbox a{text-decoration:none}.cbox a:hover{color:var(--red)}
+.cl{margin:28px 0 0;display:grid;gap:14px}
+.cl dt{font-size:14px;opacity:.85;font-weight:600}
+.cl dd{margin:0;font-size:19px;font-weight:600}
+.cl a{color:#fff}
+.cp{margin-left:8px;font:600 14px Barlow,sans-serif;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:3px;padding:4px 10px;cursor:pointer;min-height:32px}
+.cbox h3{font-size:28px;margin-bottom:6px}
+.fi{font-size:16px!important;color:#555;margin:0 0 18px}
+.cbox label{display:block;font-size:15px;font-weight:600;color:#333;margin-bottom:14px}
+.cbox input,.cbox select,.cbox textarea{display:block;width:100%;margin-top:6px;font:16px Barlow,sans-serif;padding:11px 12px;border:1px solid #c9c9c4;border-radius:4px;background:#fff;color:#151515}
+.cbox textarea{resize:vertical}
+.cbox input:focus,.cbox select:focus,.cbox textarea:focus{outline:2px solid var(--red);border-color:var(--red)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.cbox .btn{border:0;cursor:pointer;width:100%;justify-content:center}
+#fm{font-size:16px!important;margin:14px 0 0;font-weight:600}
+#fm.ok{color:#1a7f37}#fm.err{color:#b00f14}
+@media(max-width:520px){.g2{grid-template-columns:minmax(0,1fr)}}
 #kontakt .btn.w2{background:#fff;color:var(--red)}
 #kontakt .btn.o{color:#fff}
 @media(max-width:860px){#kontakt .w{grid-template-columns:minmax(0,1fr)}}
@@ -263,20 +277,30 @@ blockquote cite{display:block;margin-top:10px;font-size:15px;font-style:normal;c
   <div>
    <h2>Brauchen Sie zusätzliche Bohrkapazität?</h2>
    <p>Ob kurzfristiger Engpass oder Projekt für die ganze Saison 2027: Schicken Sie uns Ihre Anfrage – wir melden uns schnell mit einem konkreten Vorschlag für Kolonnen, Maschinen und Termine.</p>
-   <div class="cta" style="margin-top:28px">
-    <a class="btn w2" href="mailto:info@asfinfra.nl?subject=Projektanfrage%20Deutschland">Projekt per E-Mail anfragen</a>
-    <a class="btn o" href="tel:+31527688048">+31 527 688 048</a>
-   </div>
-  </div>
-  <div class="cbox">
-   <dl>
-    <div><dt>Unternehmen</dt><dd>ASF Infra B.V.</dd></div>
-    <div><dt>Adresse</dt><dd>Marsdiep 20<br>8321 MC Urk, Niederlande</dd></div>
+   <dl class="cl">
     <div><dt>Telefon</dt><dd><a href="tel:+31527688048">+31 527 688 048</a></dd></div>
-    <div><dt>E-Mail</dt><dd><a href="mailto:info@asfinfra.nl">info@asfinfra.nl</a></dd></div>
+    <div><dt>E-Mail</dt><dd><a href="mailto:info@asfinfra.nl">info@asfinfra.nl</a> <button type="button" class="cp" data-c="info@asfinfra.nl">Kopieren</button></dd></div>
+    <div><dt>Adresse</dt><dd>ASF Infra B.V. · Marsdiep 20 · 8321 MC Urk, Niederlande</dd></div>
     <div><dt>Buchhaltung</dt><dd><a href="mailto:administratie@asfinfra.nl">administratie@asfinfra.nl</a></dd></div>
    </dl>
   </div>
+  <form class="cbox" id="anfrage" novalidate>
+   <h3>Projektanfrage</h3>
+   <p class="fi">Füllen Sie das Formular aus – wir melden uns innerhalb von einem Werktag.</p>
+   <div class="g2">
+    <label>Name *<input name="Name" required autocomplete="name"></label>
+    <label>Firma *<input name="Firma" required autocomplete="organization"></label>
+    <label>E-Mail *<input name="email" type="email" required autocomplete="email"></label>
+    <label>Telefon<input name="Telefon" type="tel" autocomplete="tel"></label>
+   </div>
+   <label>Art der Arbeiten
+    <select name="Leistung"><option>Horizontalspülbohrung (HDD)</option><option>Bogenbohrung</option><option>Hausanschlüsse (NanoDrill)</option><option>Tiefbau / Erdarbeiten</option><option>Komplette Bohrkolonne</option><option>Sonstiges</option></select>
+   </label>
+   <label>Projektbeschreibung *<textarea name="Nachricht" rows="4" required placeholder="Ort, Umfang (z. B. Meter oder Anzahl Anschlüsse), gewünschter Zeitraum"></textarea></label>
+   <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+   <button class="btn r" type="submit" id="sb">Anfrage senden</button>
+   <p id="fm" role="status" aria-live="polite"></p>
+  </form>
  </div>
 </section>
 
@@ -327,6 +351,31 @@ document.getElementById('gp').addEventListener('click',()=>step(-1));
 document.getElementById('gn').addEventListener('click',()=>step(1));
 tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 document.getElementById('yr').textContent=new Date().getFullYear();
+
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Kopiert ✓'}catch(e){b.textContent=b.dataset.c}setTimeout(()=>b.textContent='Kopieren',2500)});
+
+const f=document.getElementById('anfrage'),fm=document.getElementById('fm'),sb=document.getElementById('sb');
+const msg=(t,c)=>{fm.textContent=t;fm.className=c||''};
+f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!f.checkValidity()){f.reportValidity();msg('Bitte füllen Sie alle Pflichtfelder (*) aus.','err');return}
+ const d=Object.fromEntries(new FormData(f));
+ if(d._honey)return;
+ d._subject='Projektanfrage Deutschland – '+d.Firma;
+ d._template='table';
+ sb.disabled=true;sb.textContent='Wird gesendet …';msg('');
+ try{
+  const r=await fetch('https://formsubmit.co/ajax/info@asfinfra.nl',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'Fehler');
+  f.reset();msg('Vielen Dank! Ihre Anfrage ist bei uns eingegangen. Wir melden uns kurzfristig bei Ihnen.','ok');
+ }catch(err){
+  const body=encodeURIComponent(`Name: ${d.Name}\nFirma: ${d.Firma}\nE-Mail: ${d.email}\nTelefon: ${d.Telefon||''}\nArt der Arbeiten: ${d.Leistung}\n\n${d.Nachricht}`);
+  msg('Die Anfrage konnte gerade nicht automatisch gesendet werden. Bitte senden Sie sie per E-Mail an info@asfinfra.nl oder rufen Sie uns an: +31 527 688 048.','err');
+  const a=document.createElement('a');a.href=`mailto:info@asfinfra.nl?subject=${encodeURIComponent(d._subject)}&body=${body}`;a.textContent=' E-Mail jetzt öffnen';a.style.color='inherit';fm.appendChild(a);
+ }
+ sb.disabled=false;sb.textContent='Anfrage senden';
+});
 }
 </script>
 </body>
