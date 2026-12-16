@@ -156,6 +156,10 @@ blockquote cite{display:block;margin-top:10px;font-size:15px;font-style:normal;c
 .mg li:first-child{border-top:0}
 .mg b{font:800 30px/1 "Barlow Condensed",sans-serif;color:#ff3b41;min-width:2.4ch}
 .mg small{display:block;color:#a9a9a9;font-size:15px}
+.feat{margin:20px 0 0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center;background:#1d1d1d;border-radius:6px;overflow:hidden}
+.feat img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.feat figcaption{padding:24px}.feat p{color:#bdbdbd;margin:0 0 12px}.feat small{color:#8a8a8a;font-size:13px}
+@media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
 .trio img{aspect-ratio:4/3;object-fit:cover;border-radius:6px;width:100%}
 @media(max-width:960px){.mgrp{grid-template-columns:minmax(0,1fr)}}
@@ -166,6 +170,10 @@ blockquote cite{display:block;margin-top:10px;font-size:15px;font-style:normal;c
   <h2>Unser Maschinenpark</h2>
   <p class="lead">Moderne Ditch-Witch-Bohrtechnik, kompakte Hausanschlusstechnik, Erdbau und Saugtechnik – damit mehrere Kolonnen parallel und autark arbeiten können.</p>
   <div class="mgrp" id="mach"></div>
+  <figure class="feat">
+   <img src="img/ditch-witch-at32.jpg" alt="Ditch Witch AT32 All-Terrain-Horizontalbohranlage" loading="lazy">
+   <figcaption><h3>Ditch Witch AT32</h3><p>All-Terrain-Horizontalbohranlage mit Kabine – unsere Kabinen-Bohranlage für anspruchsvolle Böden, im Einsatz zusammen mit JT40, JT20 und drei JT10.</p></figcaption>
+  </figure>
   <div class="trio">
    <img src="img/tieflader.jpg" alt="ASF-Bohranlage und JCB-Minibagger auf Tieflader" loading="lazy">
    <img src="img/saugwagen-20m3.jpg" alt="Saugaufbau 20 m³ mit Hakenliftsystem" loading="lazy">
@@ -344,7 +352,8 @@ const gal=[
  ['minibagger-lkw','Minibagger direkt vom LKW – schnell einsatzbereit'],
  ['tieflader','Bohranlage und Minibagger auf dem Tieflader'],
  ['daf-komplettzug','Komplettzug: DAF XF mit Bohranlage, Minibagger, Wassertank und Haspel'],
- ['saugwagen-20m3','Saugaufbau 20 m³ mit Hakenliftsystem']
+ ['saugwagen-20m3','Saugaufbau 20 m³ mit Hakenliftsystem'],
+ ['ditch-witch-at32','Ditch Witch AT32 – All-Terrain-Bohranlage']
 ];
 const tr=document.getElementById('track');
 tr.innerHTML=gal.map(g=>`<figure><img src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy"><figcaption>${g[1]}</figcaption></figure>`).join('');
